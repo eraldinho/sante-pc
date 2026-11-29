@@ -62,6 +62,20 @@ function Install-SanteStubs {
         'Get-StorageReliabilityCounter'  = '[CmdletBinding()] param($PhysicalDisk)'
         'Get-WindowsPackage'             = '[CmdletBinding()] param([switch]$Online)'
         'Unblock-File'                   = '[CmdletBinding()] param([string]$LiteralPath)'
+        'Get-Disk'                       = '[CmdletBinding()] param()'
+        'Get-Partition'                  = '[CmdletBinding()] param()'
+        'Get-NetAdapter'                 = '[CmdletBinding()] param()'
+        'Get-NetIPConfiguration'         = '[CmdletBinding()] param($InterfaceIndex)'
+        'Get-NetAdapterStatistics'       = '[CmdletBinding()] param($Name)'
+        'Get-NetFirewallProfile'         = '[CmdletBinding()] param()'
+        'Get-BitLockerVolume'            = '[CmdletBinding()] param()'
+        'Get-Tpm'                        = '[CmdletBinding()] param()'
+        'Get-SmbServerConfiguration'     = '[CmdletBinding()] param()'
+        'Get-HotFix'                     = '[CmdletBinding()] param()'
+        'Get-Counter'                    = '[CmdletBinding()] param($Counter, $SampleInterval, $MaxSamples)'
+        'Get-MpThreatDetection'          = '[CmdletBinding()] param()'
+        'Get-ScheduledTask'              = '[CmdletBinding()] param()'
+        'Get-ItemProperty'               = '[CmdletBinding()] param($Path, $Name)'
     }
     foreach ($nom in $signatures.Keys) {
         # Une fonction passe devant l'applet. Sinon Pester recopie un type généré
@@ -150,7 +164,11 @@ function Install-SanteStubs {
     Mock Get-PhysicalDisk { $script:Physical }
     Mock Get-StorageReliabilityCounter { $script:Compteur }
     Mock Get-WindowsPackage { $script:Packages }
-    Mock Invoke-SanteProcess { $script:ProcessusTexte } -ParameterFilter { $Fichier -match 'sfc|powercfg' }
+    Mock Invoke-SanteProcess {
+        if ($null -eq $script:ProcessusJournal) { $script:ProcessusJournal = New-Object System.Collections.Generic.List[string] }
+        [void]$script:ProcessusJournal.Add(([IO.Path]::GetFileName([string]$Fichier)) + ' ' + [string]$Arguments)
+        $script:ProcessusTexte
+    }
     Mock Read-SanteAjout { $script:AjoutSfc } -ParameterFilter { $Chemin -eq 'C:\Windows\Logs\CBS\CBS.log' }
     Mock Test-Path { [bool]$script:RebootPresent } -ParameterFilter { "$LiteralPath" -like '*Component Based Servicing*' }
     Mock Test-Path { [bool]$script:MinidumpPresent } -ParameterFilter { "$LiteralPath" -eq 'C:\Windows\Minidump' }
@@ -168,6 +186,16 @@ BeforeEach {
     $env:SANTE_ENVOI = $null
     $env:SANTE_LABEL = $null
     $env:SANTE_LAUNCH = $null
+    $env:SANTE_DEEP = $null
+    $env:SANTE_SCHEDULE_MEMORY_TEST = $null
+    $script:SanteSansDelai = $true
+    $script:SanteModeTest = $true
+    $script:SanteDeep = $false
+    $script:SanteMemoireTest = $false
+    $script:SanteDelaiMs = 8000
+    $script:SanteCacheImagePret = $false
+    $script:SanteCacheImageEtat = $null
+    $script:ProcessusJournal = New-Object System.Collections.Generic.List[string]
     $script:CimData = @{}
     $script:WinEvents = @()
     $script:WinThrow = $null
@@ -225,8 +253,8 @@ Describe 'Fichier' {
 
     It 'fige la version et l URL canonique dans le fichier' {
         $texte = [IO.File]::ReadAllText($script:SantePath)
-        $texte | Should -Match '1\.2\.0'
-        $texte | Should -Match 'https://raw\.githubusercontent\.com/eraldinho/sante-pc/v1\.2\.0/sante\.ps1'
+        $texte | Should -Match '2\.0\.0'
+        $texte | Should -Match 'https://raw\.githubusercontent\.com/eraldinho/sante-pc/v2\.0\.0/sante\.ps1'
     }
 }
 
@@ -234,8 +262,8 @@ Describe 'Démarrage' {
     It 'affiche la version et l URL canonique' {
         Mock Write-Host { }
         Invoke-SantePc -Passe Rapide | Out-Null
-        Should -Invoke Write-Host -ParameterFilter { $Object -eq 'Santé PC 1.2.0' } -Times 1 -Scope It
-        Should -Invoke Write-Host -ParameterFilter { $Object -eq 'https://raw.githubusercontent.com/eraldinho/sante-pc/v1.2.0/sante.ps1' } -Times 1 -Scope It
+        Should -Invoke Write-Host -ParameterFilter { $Object -eq 'Santé PC 2.0.0' } -Times 1 -Scope It
+        Should -Invoke Write-Host -ParameterFilter { $Object -eq 'https://raw.githubusercontent.com/eraldinho/sante-pc/v2.0.0/sante.ps1' } -Times 1 -Scope It
     }
 
     It 'un point-source ne lance pas la passe' {
@@ -1013,8 +1041,12 @@ Describe 'Envoi' {
         $fichier = Get-ChildItem -LiteralPath $env:TEMP -Filter 'sante-pc-report-*.json' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
         $fichier | Should -Not -BeNullOrEmpty
         $obj = Get-Content -LiteralPath $fichier.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-        $obj.schemaVersion | Should -Be 1
-        $obj.scriptVersion | Should -Be '1.2.0'
+        $obj.schemaVersion | Should -Be 2
+        $obj.scriptVersion | Should -Be '2.0.0'
+        @($obj.sections).Count | Should -BeGreaterThan 15
+        $nomsSections = @($obj.sections | ForEach-Object { $_.id })
+        $nomsSections | Should -Contain 'ram'
+        $nomsSections | Should -Contain 'os-integrity'
         $obj.machineId | Should -Match '^[0-9a-f]{64}$'
         $obj.pass | Should -Be 'Rapide'
         $brutDate = [IO.File]::ReadAllText($fichier.FullName)
@@ -1056,7 +1088,8 @@ Describe 'Envoi' {
         $brut | Should -Not -Match 'dddd'
         $brut | Should -Not -Match 'SECRET-SERIAL-99'
         $brut | Should -Not -Match 'A1B2C3D4-E5F6-7890-ABCD-EF1234567890'
-        $brut | Should -Match '"schemaVersion":\s*1'
+        $brut | Should -Match '"schemaVersion":\s*2'
+        $brut | Should -Match '"sections":\['
         Should -Invoke Invoke-RestMethod -Times 1 -Scope It
     }
 
@@ -1123,8 +1156,8 @@ Describe 'Envoi' {
 
     It 'aligne go.ps1 sur la version, l url et l empreinte' {
         $go = [IO.File]::ReadAllText((Join-Path $script:SanteRoot 'go.ps1'))
-        $go | Should -Match '1\.2\.0'
-        $go | Should -Match 'https://raw\.githubusercontent\.com/eraldinho/sante-pc/v1\.2\.0/sante\.ps1'
+        $go | Should -Match '2\.0\.0'
+        $go | Should -Match 'https://raw\.githubusercontent\.com/eraldinho/sante-pc/v2\.0\.0/sante\.ps1'
         $hash = (Get-FileHash -LiteralPath $script:SantePath -Algorithm SHA256).Hash
         $go | Should -Match $hash
         $go | Should -Not -Match '(?m)\A\s*param\s*\('
@@ -1152,4 +1185,227 @@ Describe 'Envoi' {
         }
     }
 }
+
+Describe 'Rapport v2' {
+    It 'calcule les statuts documentés' {
+        (Get-SanteStatutEspaceDisque -PourcentLibre 4 -OctetsLibres 4GB -Systeme:$true).Status | Should -Be 'critical'
+        (Get-SanteStatutEspaceDisque -PourcentLibre 8 -OctetsLibres 8GB -Systeme:$true).Status | Should -Be 'warning'
+        (Get-SanteStatutEspaceDisque -PourcentLibre 15 -OctetsLibres 15GB -Systeme:$true).Status | Should -Be 'warning'
+        (Get-SanteStatutEspaceDisque -PourcentLibre 15 -OctetsLibres 15GB).Status | Should -Be 'ok'
+        (Get-SanteStatutEspaceDisque -PourcentLibre 50 -OctetsLibres 50GB -Systeme:$true).Status | Should -Be 'ok'
+
+        (Get-SanteStatutUsureBatterie -Usure 0.20).Status | Should -Be 'ok'
+        (Get-SanteStatutUsureBatterie -Usure 0.21).Status | Should -Be 'warning'
+        (Get-SanteStatutUsureBatterie -Usure 0.40).Status | Should -Be 'warning'
+        (Get-SanteStatutUsureBatterie -Usure 0.41).Status | Should -Be 'critical'
+        (Get-SanteStatutUsureBatterie -Usure 0.10 -Cycles 500).Status | Should -Be 'warning'
+        (Get-SanteStatutUsureBatterie -Usure 0.10 -Cycles 800).Score | Should -Be 50
+        (Get-SanteStatutUsureBatterie -ChargeImpossible:$true).Status | Should -Be 'critical'
+        (Get-SanteStatutUsureBatterie).Status | Should -Be 'skipped'
+
+        (Get-SanteStatutMemoire -PourcentUtilise 96).Status | Should -Be 'critical'
+        (Get-SanteStatutMemoire -PourcentUtilise 90).Status | Should -Be 'warning'
+        (Get-SanteStatutMemoire -PourcentUtilise 40).Status | Should -Be 'ok'
+        (Get-SanteStatutMemoire).Status | Should -Be 'info'
+        (Get-SanteStatutVitesseMemoire -Ecart:$true).Status | Should -Be 'warning'
+        (Get-SanteStatutVitesseMemoire).Status | Should -Be 'ok'
+
+        (Get-SanteStatutCharge -Charge 99).Status | Should -Be 'critical'
+        (Get-SanteStatutCharge -Charge 90).Status | Should -Be 'warning'
+        (Get-SanteStatutCharge -Charge 10).Score | Should -Be 100
+        (Get-SanteStatutCharge).Status | Should -Be 'info'
+
+        (Get-SanteStatutSmart -Present:$true -Lectures 2).Status | Should -Be 'critical'
+        (Get-SanteStatutSmart -Present:$true -EchecPredit:$true).Score | Should -Be 10
+        (Get-SanteStatutSmart -Present:$true -Usure 91).Status | Should -Be 'critical'
+        (Get-SanteStatutSmart -Present:$true -Usure 81).Status | Should -Be 'warning'
+        (Get-SanteStatutSmart -Present:$true -Usure 80).Status | Should -Be 'ok'
+        (Get-SanteStatutSmart -Present:$true -Temperature 70).Status | Should -Be 'critical'
+        (Get-SanteStatutSmart -Present:$true -Temperature 60).Status | Should -Be 'warning'
+        (Get-SanteStatutSmart).Status | Should -Be 'skipped'
+
+        (Get-SanteStatutTemperature -Celsius 96).Status | Should -Be 'critical'
+        (Get-SanteStatutTemperature -Celsius 85).Status | Should -Be 'warning'
+        (Get-SanteStatutTemperature -Celsius 40).Status | Should -Be 'ok'
+        (Get-SanteStatutTemperature).Status | Should -Be 'skipped'
+
+        (Get-SanteStatutLicence -Code 1).Status | Should -Be 'ok'
+        (Get-SanteStatutLicence -Code 5).Status | Should -Be 'warning'
+        (Get-SanteStatutLicence -Code 0).Status | Should -Be 'critical'
+        (Get-SanteStatutLicence).Status | Should -Be 'skipped'
+
+        (Get-SanteStatutJournal -DiskFaults 1).Status | Should -Be 'critical'
+        (Get-SanteStatutJournal -Ntfs55 4).Status | Should -Be 'critical'
+        (Get-SanteStatutJournal -KernelPower41 2).Status | Should -Be 'critical'
+        (Get-SanteStatutJournal -Critique 1).Status | Should -Be 'warning'
+        (Get-SanteStatutJournal -Erreurs 11).Status | Should -Be 'warning'
+        (Get-SanteStatutJournal -KernelPower41 1).Status | Should -Be 'warning'
+        (Get-SanteStatutJournal).Status | Should -Be 'ok'
+
+        (Get-SanteStatutFiabilite -Indice 4.9).Status | Should -Be 'warning'
+        (Get-SanteStatutFiabilite -Indice 8.5).Status | Should -Be 'ok'
+        (Get-SanteStatutFiabilite -Indice 8.5).Score | Should -Be 85
+        (Get-SanteStatutFiabilite).Status | Should -Be 'skipped'
+
+        (Get-SanteStatutImage -Etat 'Healthy').Status | Should -Be 'ok'
+        (Get-SanteStatutImage -Etat 'Repairable').Status | Should -Be 'critical'
+        (Get-SanteStatutImage -Etat 'NonRepairable').Score | Should -Be 10
+        (Get-SanteStatutImage -Etat '').Status | Should -Be 'skipped'
+
+        (Get-SanteStatutTrim -Valeur 0).Status | Should -Be 'ok'
+        (Get-SanteStatutTrim -Valeur 1).Status | Should -Be 'warning'
+        (Get-SanteStatutTrim).Status | Should -Be 'skipped'
+        (Get-SanteStatutSmb -Active $true).Status | Should -Be 'critical'
+        (Get-SanteStatutSmb -Active $false).Status | Should -Be 'ok'
+        (Get-SanteStatutUac -EnableLua 0).Status | Should -Be 'critical'
+        (Get-SanteStatutUac -EnableLua 1 -Consentement 0).Status | Should -Be 'warning'
+        (Get-SanteStatutUac -EnableLua 1 -Consentement 5).Status | Should -Be 'ok'
+        (Get-SanteStatutBitLocker -Protection 'On').Status | Should -Be 'ok'
+        (Get-SanteStatutBitLocker -Protection 'Off').Status | Should -Be 'warning'
+        (Get-SanteStatutDefender -TempsReel $false -AgeJours 1).Status | Should -Be 'warning'
+        (Get-SanteStatutDefender -TempsReel $true -AgeJours 8).Status | Should -Be 'warning'
+        (Get-SanteStatutDefender -TempsReel $true -AgeJours 2).Status | Should -Be 'ok'
+        (Get-SanteStatutSecureBoot -Actif $false).Status | Should -Be 'warning'
+        (Get-SanteStatutSecureBoot -Actif $true).Status | Should -Be 'ok'
+        (Get-SanteStatutDemarrage -Secondes 130).Status | Should -Be 'critical'
+        (Get-SanteStatutDemarrage -Secondes 70).Status | Should -Be 'warning'
+        (Get-SanteStatutDemarrage -Secondes 20).Status | Should -Be 'ok'
+        (Get-SanteStatutProgrammeDemarrage -Nombre 26).Status | Should -Be 'critical'
+        (Get-SanteStatutProgrammeDemarrage -Nombre 16).Status | Should -Be 'warning'
+        (Get-SanteStatutTestMemoire -Resultat 'erreurs').Score | Should -Be 10
+        (Get-SanteStatutTestMemoire -BugcheckMemoire:$true).Status | Should -Be 'critical'
+        (Get-SanteStatutTestMemoire -WheaCorrige:$true).Status | Should -Be 'warning'
+        (Get-SanteStatutTestMemoire -Resultat 'ok').Status | Should -Be 'ok'
+        (Get-SanteStatutTestMemoire).Status | Should -Be 'info'
+        (Get-SanteStatutMaj -AgeJours 100).Status | Should -Be 'critical'
+        (Get-SanteStatutMaj -AgeJours 10 -Redemarrage:$true).Status | Should -Be 'warning'
+        (Get-SanteStatutMaj -AgeJours 50).Status | Should -Be 'warning'
+        (Get-SanteStatutMaj -AgeJours 3).Status | Should -Be 'ok'
+        (Get-SanteStatutReseau -Erreurs 120 -LienActif:$true).Status | Should -Be 'critical'
+        (Get-SanteStatutReseau -LienActif:$false).Status | Should -Be 'warning'
+        (Get-SanteStatutReseau -LienActif:$true -Internet $false).Status | Should -Be 'warning'
+        (Get-SanteStatutReseau -LienActif:$true -Internet $true -Dns $true).Status | Should -Be 'ok'
+        (Get-SanteStatutPareFeu -Profils 3 -Desactives 3).Status | Should -Be 'critical'
+        (Get-SanteStatutPareFeu -Profils 3 -Desactives 1).Status | Should -Be 'warning'
+        (Get-SanteStatutPareFeu -Profils 3).Status | Should -Be 'ok'
+        (Get-SanteStatutTpm -Present $false).Status | Should -Be 'warning'
+        (Get-SanteStatutTpm -Present $true -Pret $true).Status | Should -Be 'ok'
+        (Get-SanteStatutPiloteAge -AgeJours 600).Status | Should -Be 'warning'
+        (Get-SanteStatutPiloteAge -AgeJours 30).Status | Should -Be 'ok'
+        (Get-SanteStatutServiceArrete -Nombre 0).Status | Should -Be 'ok'
+        (Get-SanteStatutServiceArrete -Nombre 2).Status | Should -Be 'warning'
+        (Get-SanteStatutFirmwareAge -AgeJours 2000).Status | Should -Be 'warning'
+        (Get-SanteStatutPerformance -Charge 99).Status | Should -Be 'critical'
+        (Get-SanteStatutPerformance -DisponibleMo 400 -TotalMo 8000).Status | Should -Be 'critical'
+        (Get-SanteStatutPerformance -Charge 10 -Disque 10 -DisponibleMo 4000 -TotalMo 16000).Status | Should -Be 'ok'
+        (Get-SanteStatutPerformance).Status | Should -Be 'skipped'
+
+        (Get-SantePireStatut -Statuts @('ok', 'info', 'skipped')) | Should -Be 'ok'
+        (Get-SantePireStatut -Statuts @('ok', 'warning')) | Should -Be 'warning'
+        (Get-SantePireStatut -Statuts @('warning', 'critical')) | Should -Be 'critical'
+        (Get-SantePireStatut -Statuts @('info')) | Should -Be 'info'
+        (Get-SantePireStatut -Statuts @('skipped')) | Should -Be 'skipped'
+        (Get-SanteScorePlancher -Scores @(100, $null, 40)) | Should -Be 40
+    }
+
+    It 'reconnaît DISM, TRIM, le Wi-Fi, l énergie et le XML batterie' {
+        (Get-SanteVerdictDism -Texte 'No component store corruption detected.') | Should -Be 'Healthy'
+        (Get-SanteVerdictDism -Texte "Aucune altération du magasin de composants n'a été détectée.") | Should -Be 'Healthy'
+        (Get-SanteVerdictDism -Texte 'The component store is repairable.') | Should -Be 'Repairable'
+        (Get-SanteVerdictDism -Texte 'The component store is not repairable.') | Should -Be 'NonRepairable'
+        $trim = ConvertFrom-SanteTrim -Texte "NTFS DisableDeleteNotify = 0`r`nReFS DisableDeleteNotify = 1"
+        $trim.Ntfs | Should -Be 0
+        $trim.Refs | Should -Be 1
+        $wifi = ConvertFrom-SanteWifi -Texte "SSID                   : Atelier`r`nBSSID                  : aa`r`nSignal                 : 82%`r`nState                  : connected"
+        $wifi.Ssid | Should -Be 'Atelier'
+        $wifi.Signal | Should -Be 82
+        $energie = ConvertFrom-SanteEnergie -Texte "12 Errors`r`n3 Warnings`r`n1 Informational"
+        $energie.Erreurs | Should -Be 12
+        $energie.Avertissements | Should -Be 3
+        $xml = @"
+<BatteryReport xmlns="http://schemas.microsoft.com/battery/2012">
+  <ComputerName>SECRET-PC</ComputerName>
+  <Batteries><Battery>
+    <SerialNumber>SECRET-SERIAL</SerialNumber>
+    <Chemistry>Li-I</Chemistry>
+    <DesignCapacity>50000</DesignCapacity>
+    <FullChargeCapacity>40000</FullChargeCapacity>
+    <CycleCount>120</CycleCount>
+  </Battery></Batteries>
+</BatteryReport>
+"@
+        $lu = @(ConvertFrom-SanteBatterieXml -Texte $xml)
+        $lu.Count | Should -Be 1
+        $lu[0].Design | Should -Be '50000'
+        $lu[0].Full | Should -Be '40000'
+        $lu[0].Cycles | Should -Be '120'
+        ($lu[0] | Out-String) | Should -Not -Match 'SECRET'
+        (Get-SanteVerdictDiagnosticMemoire -Evenements @([pscustomobject]@{ Id = 1202; Message = 'errors were detected' })) | Should -Be 'erreurs'
+        (Get-SanteVerdictDiagnosticMemoire -Evenements @([pscustomobject]@{ Id = 1201; Message = 'detected no errors' })) | Should -Be 'ok'
+    }
+
+    It 'tronque le brut à 64 Kio et garde un tableau JSON' {
+        $section = ConvertTo-SanteSection -Id 'cpu' -Title 'Processeur' -Status 'warning' -Score 150 -Summary 'Charge haute.' -Recommendations @('Surveiller.') -Source 'test' -Raw ('x' * 70000)
+        $section.score | Should -Be 100
+        $section.raw.Length | Should -BeLessOrEqual 65536
+        $section.raw | Should -Match 'tronqué'
+        $json = ConvertTo-SanteJson -Valeur $section
+        $json | Should -Match '"recommendations":\["Surveiller\."\]'
+        $json | Should -Match '"status":"warning"'
+    }
+
+    It 'lit -Deep et -ScheduleMemoryTest sans les activer par défaut' {
+        $opt = Get-SanteOptions -Arguments @()
+        $opt.Deep | Should -BeFalse
+        $opt.ScheduleMemoryTest | Should -BeFalse
+        $env:SANTE_DEEP = '1'
+        $env:SANTE_SCHEDULE_MEMORY_TEST = '1'
+        $opt = Get-SanteOptions -Arguments @()
+        $opt.Deep | Should -BeTrue
+        $opt.ScheduleMemoryTest | Should -BeTrue
+        $env:SANTE_DEEP = $null
+        $env:SANTE_SCHEDULE_MEMORY_TEST = $null
+        $opt = Get-SanteOptions -Arguments @('-Deep', '-ScheduleMemoryTest')
+        $opt.Deep | Should -BeTrue
+        $opt.ScheduleMemoryTest | Should -BeTrue
+    }
+
+    It 'ne programme pas mdsched et ne lance pas scannow sans option' {
+        $script:SanteMemoireTest = $false
+        $script:SanteDeep = $false
+        $script:SanteCacheImagePret = $true
+        $script:SanteCacheImageEtat = 'Healthy'
+        Get-SanteSectionTestMemoire | Out-Null
+        Get-SanteSectionIntegrite | Out-Null
+        ($script:ProcessusJournal -join "`n") | Should -Not -Match 'bcdedit'
+        ($script:ProcessusJournal -join "`n") | Should -Not -Match 'scannow'
+        $script:SanteMemoireTest = $true
+        Get-SanteSectionTestMemoire | Out-Null
+        ($script:ProcessusJournal -join "`n") | Should -Match 'bcdedit'
+        ($script:ProcessusJournal -join "`n") | Should -Match 'memdiag'
+        $script:SanteMemoireTest = $false
+        $script:SanteDeep = $true
+        Get-SanteSectionIntegrite | Out-Null
+        ($script:ProcessusJournal -join "`n") | Should -Match 'scannow'
+        ($script:ProcessusJournal -join "`n") | Should -Match '/energy'
+        $script:SanteDeep = $false
+    }
+
+    It 'produit les sections du contrat' {
+        $sections = @(Get-SanteDiagnostic)
+        $ids = @($sections | ForEach-Object { $_.id })
+        foreach ($attendu in @('system', 'cpu', 'ram', 'ram-test', 'storage', 'smart', 'gpu', 'battery', 'thermal', 'network', 'security', 'bios-firmware', 'drivers', 'windows-update', 'event-logs', 'bsod', 'whea', 'reliability', 'startup', 'services', 'software', 'performance', 'os-integrity')) {
+            $ids | Should -Contain $attendu
+        }
+        foreach ($section in $sections) {
+            $section.status | Should -BeIn @('ok', 'warning', 'critical', 'info', 'skipped')
+            $section.title | Should -Not -BeNullOrEmpty
+            $section.source | Should -Not -BeNullOrEmpty
+            $null -ne $section.PSObject.Properties['recommendations'] | Should -BeTrue
+            $null -ne $section.PSObject.Properties['metrics'] | Should -BeTrue
+            $null -ne $section.PSObject.Properties['findings'] | Should -BeTrue
+        }
+    }
+}
+
 }
