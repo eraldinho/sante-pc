@@ -1,0 +1,1257 @@
+{
+  "schemaVersion": 2,
+  "scriptVersion": "2.0.0",
+  "collectedAt": "2026-11-29T16:00:00+01:00",
+  "pass": "Complete",
+  "machineId": "91f86291f5136990a1ec09146019f202f2fbeacdedb724d03b0d2da0a405b9dc",
+  "machineIdWeak": false,
+  "label": "Atelier",
+  "identity": {
+    "model": "Portable formateur",
+    "bios": "1.12",
+    "windows": "Windows 11 Professionnel",
+    "uptime": "2 j 4 h"
+  },
+  "summary": {
+    "etat": "Attention",
+    "message": "Pire état : Attention. Un rapport sans trace n'innocente pas le matériel."
+  },
+  "controls": [
+    {
+      "controle": "Identité",
+      "etat": "OK",
+      "message": "Modèle : Portable formateur. BIOS : 1.12. Windows : Windows 11 Professionnel. Uptime : 2 j 4 h."
+    },
+    {
+      "controle": "Disque",
+      "etat": "Attention",
+      "message": "C: 18.0 Go libres (12.0 %), système"
+    },
+    {
+      "controle": "Batterie",
+      "etat": "Attention",
+      "message": "Charge 64.0 %. Usure 22.0 %. Capacité pleine 39000. Capacité prévue 50000."
+    },
+    {
+      "controle": "Périphériques",
+      "etat": "OK",
+      "message": "Aucun périphérique en défaut."
+    },
+    {
+      "controle": "Pilotes",
+      "etat": "OK",
+      "message": "Aucun appareil en défaut. Une date de pilote seule ne change pas l'état."
+    },
+    {
+      "controle": "Services",
+      "etat": "Attention",
+      "message": "Services Automatique arrêtés : Spooler."
+    },
+    {
+      "controle": "Journal",
+      "etat": "Attention",
+      "message": "Critique : 0. Erreur : 3. Application Application Error 1000"
+    },
+    {
+      "controle": "Defender",
+      "etat": "OK",
+      "message": "Moteur 1.1.24090.11. Signatures 1.403.456.0 du 2026-11-28. Temps réel True. dernier scan 1.0 j."
+    },
+    {
+      "controle": "SecureBoot",
+      "etat": "OK",
+      "message": "Secure Boot activé."
+    },
+    {
+      "controle": "CheckHealth",
+      "etat": "OK",
+      "message": "Healthy. Le magasin n'a pas été parcouru."
+    },
+    {
+      "controle": "Redémarrage",
+      "etat": "OK",
+      "message": "Aucune clé RebootPending ni SessionsPending."
+    },
+    {
+      "controle": "ÉchecsPaquets",
+      "etat": "OK",
+      "message": "Journal Setup, 14 jours : aucun événement 3 de Microsoft-Windows-Servicing."
+    },
+    {
+      "controle": "CompteursDisque",
+      "etat": "OK",
+      "message": "1 disque(s), aucune erreur non corrigée, aucun échec prédit. usure 6.0, température 41.0"
+    },
+    {
+      "controle": "JournalDisque",
+      "etat": "OK",
+      "message": "Aucune erreur NTFS, disk, stornvme ou storahci sur 14 jours."
+    },
+    {
+      "controle": "WHEA",
+      "etat": "OK",
+      "message": "Aucun événement WHEA sur 30 jours."
+    },
+    {
+      "controle": "Arrêts",
+      "etat": "OK",
+      "message": "Aucun Kernel-Power 41, aucun WER 1001, aucun minidump sur 30 jours."
+    },
+    {
+      "controle": "PiloteGraphique",
+      "etat": "OK",
+      "message": "Aucun événement Display 4101 ni LiveKernelEvent 141 sur 30 jours."
+    },
+    {
+      "controle": "PiloteNonChargé",
+      "etat": "OK",
+      "message": "Aucun Kernel-PnP 219 ni Service Control Manager 7000 ou 7026 sur 14 jours."
+    },
+    {
+      "controle": "PiloteBloqué",
+      "etat": "OK",
+      "message": "Aucun pilote bloqué (événements 3033, 3034, 3076, 3077, 3089) sur 30 jours."
+    },
+    {
+      "controle": "Fiabilité",
+      "etat": "OK",
+      "message": "Indice 7.4."
+    },
+    {
+      "controle": "Températures",
+      "etat": "NonExécuté",
+      "message": "aucune sonde exposée"
+    },
+    {
+      "controle": "ScanHealth",
+      "etat": "OK",
+      "message": "Healthy. Le magasin a été parcouru."
+    },
+    {
+      "controle": "FichiersProtégés",
+      "etat": "OK",
+      "message": "Windows Resource Protection did not find any integrity violations."
+    },
+    {
+      "controle": "ÉtatPaquets",
+      "etat": "OK",
+      "message": "Aucun paquet partiel ou en attente. Les paquets Superseded sont ignorés."
+    },
+    {
+      "controle": "RapportBatterie",
+      "etat": "OK",
+      "message": "Rapport : TEMP\\sante-battery-report.html"
+    },
+    {
+      "controle": "Récapitulatif",
+      "etat": "Attention",
+      "message": "Pire état : Attention. Un rapport sans trace n'innocente pas le matériel."
+    }
+  ],
+  "sections": [
+    {
+      "id": "system",
+      "title": "Système",
+      "status": "ok",
+      "score": 100,
+      "summary": "Windows 11 Professionnel, sous licence, uptime 2 j 4 h.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Système",
+          "value": "Windows 11 Professionnel",
+          "status": "info"
+        },
+        {
+          "label": "Version",
+          "value": "10.0.26200 build 26200",
+          "status": "info"
+        },
+        {
+          "label": "Architecture",
+          "value": "64 bits",
+          "status": "info"
+        },
+        {
+          "label": "Uptime",
+          "value": "2 j 4 h",
+          "status": "info"
+        },
+        {
+          "label": "Licence",
+          "value": "sous licence",
+          "status": "ok"
+        },
+        {
+          "label": "Session élevée",
+          "value": "oui",
+          "status": "ok"
+        }
+      ],
+      "tables": [],
+      "findings": [],
+      "raw": null,
+      "source": "Get-ComputerInfo, Get-CimInstance Win32_OperatingSystem, Get-CimInstance SoftwareLicensingProduct",
+      "durationMs": 820
+    },
+    {
+      "id": "cpu",
+      "title": "Processeur",
+      "status": "ok",
+      "score": 100,
+      "summary": "Intel Core i5-1235U, charge 14 %.",
+      "recommendations": [
+        "La virtualisation est désactivée dans le firmware."
+      ],
+      "metrics": [
+        {
+          "label": "Modèle",
+          "value": "Intel Core i5-1235U",
+          "status": "info"
+        },
+        {
+          "label": "Cœurs",
+          "value": "10 / 12 threads",
+          "status": "info"
+        },
+        {
+          "label": "Fréquence",
+          "value": "1400 / 4400 MHz",
+          "status": "info"
+        },
+        {
+          "label": "Charge",
+          "value": "14 %",
+          "status": "ok"
+        },
+        {
+          "label": "Virtualisation",
+          "value": "désactivée",
+          "status": "info"
+        }
+      ],
+      "tables": [],
+      "findings": [],
+      "raw": null,
+      "source": "Get-CimInstance Win32_Processor",
+      "durationMs": 210
+    },
+    {
+      "id": "ram",
+      "title": "Mémoire vive",
+      "status": "warning",
+      "score": 60,
+      "summary": "16.0 Go installés, 42.0 % utilisés.",
+      "recommendations": [
+        "Activer le profil mémoire du firmware (XMP, EXPO ou DOCP) : une barrette tourne sous sa vitesse maximale."
+      ],
+      "metrics": [
+        {
+          "label": "Capacité installée",
+          "value": "16.0 Go",
+          "status": "info"
+        },
+        {
+          "label": "Utilisation",
+          "value": "42.0 %",
+          "status": "ok"
+        },
+        {
+          "label": "Slots libres",
+          "value": "0",
+          "status": "info"
+        },
+        {
+          "label": "Fichier d'échange",
+          "value": "4096 Mo",
+          "status": "ok"
+        },
+        {
+          "label": "Maximum carte",
+          "value": "64.0 Go",
+          "status": "info"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Barrettes",
+          "columns": [
+            "Slot",
+            "Taille",
+            "Vitesse configurée",
+            "Vitesse max",
+            "Fabricant",
+            "Référence",
+            "Type",
+            "Format"
+          ],
+          "rows": [
+            [
+              "DIMM1",
+              "8.0 Go",
+              "2667 MHz",
+              "3200 MHz",
+              "Example",
+              "EX-8G-3200",
+              "DDR4",
+              "SODIMM"
+            ],
+            [
+              "DIMM2",
+              "8.0 Go",
+              "2667 MHz",
+              "3200 MHz",
+              "Example",
+              "EX-8G-3200",
+              "DDR4",
+              "SODIMM"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "Activer le profil mémoire du firmware (XMP, EXPO ou DOCP) : une barrette tourne sous sa vitesse maximale.",
+          "evidence": "ConfiguredClockSpeed"
+        }
+      ],
+      "raw": null,
+      "source": "Get-CimInstance Win32_PhysicalMemory, Win32_PhysicalMemoryArray, Win32_OperatingSystem, Win32_PageFileUsage",
+      "durationMs": 340
+    },
+    {
+      "id": "ram-test",
+      "title": "Test mémoire",
+      "status": "info",
+      "score": null,
+      "summary": "Diagnostic : aucun. WHEA ciblés : 0.",
+      "recommendations": [
+        "Aucun diagnostic mémoire Windows n'est enregistré. Relancer avec -ScheduleMemoryTest pour le programmer au prochain démarrage."
+      ],
+      "metrics": [
+        {
+          "label": "Diagnostic Windows",
+          "value": "aucun",
+          "status": "info"
+        },
+        {
+          "label": "WHEA mémoire",
+          "value": "0 événement(s)",
+          "status": "ok"
+        },
+        {
+          "label": "BugCheck mémoire",
+          "value": "non",
+          "status": "ok"
+        },
+        {
+          "label": "Programmation",
+          "value": "non demandé",
+          "status": "info"
+        }
+      ],
+      "tables": [],
+      "findings": [
+        {
+          "severity": "info",
+          "message": "Aucun diagnostic mémoire Windows n'est enregistré. Relancer avec -ScheduleMemoryTest pour le programmer au prochain démarrage.",
+          "evidence": "journaux mémoire"
+        }
+      ],
+      "raw": null,
+      "source": "Microsoft-Windows-MemoryDiagnostics-Results 1101/1201/1202, WHEA-Logger 17/18/19/47, BugCheck 1001, Minidump",
+      "durationMs": 480
+    },
+    {
+      "id": "storage",
+      "title": "Stockage",
+      "status": "warning",
+      "score": 55,
+      "summary": "1 volume(s), TRIM activé (NTFS).",
+      "recommendations": [
+        "Libérer de l'espace sur le volume système : moins de 20 Go libres."
+      ],
+      "metrics": [
+        {
+          "label": "Volumes",
+          "value": "1",
+          "status": "info"
+        },
+        {
+          "label": "Disques physiques",
+          "value": "1",
+          "status": "info"
+        },
+        {
+          "label": "Partitions",
+          "value": "4",
+          "status": "info"
+        },
+        {
+          "label": "TRIM NTFS",
+          "value": "activé (NTFS)",
+          "status": "ok"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Volumes",
+          "columns": [
+            "Lecteur",
+            "Libre",
+            "Taille",
+            "Libre %",
+            "Système"
+          ],
+          "rows": [
+            [
+              "C:",
+              "18.0 Go",
+              "150.0 Go",
+              "12.0 %",
+              "oui"
+            ]
+          ]
+        },
+        {
+          "title": "Disques",
+          "columns": [
+            "N°",
+            "Nom",
+            "Santé",
+            "État",
+            "Partition",
+            "Bus"
+          ],
+          "rows": [
+            [
+              "0",
+              "NVMe Example 512",
+              "Healthy",
+              "Online",
+              "GPT",
+              "NVMe"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "Libérer de l'espace sur le volume système : moins de 20 Go libres.",
+          "evidence": "C:"
+        }
+      ],
+      "raw": "NTFS DisableDeleteNotify = 0",
+      "source": "Get-PhysicalDisk, Get-Disk, Get-Partition, Get-Volume, fsutil behavior query DisableDeleteNotify",
+      "durationMs": 640
+    },
+    {
+      "id": "smart",
+      "title": "Fiabilité des disques",
+      "status": "ok",
+      "score": 100,
+      "summary": "1 disque(s) avec compteurs de fiabilité.",
+      "recommendations": [],
+      "metrics": [],
+      "tables": [
+        {
+          "title": "Compteurs",
+          "columns": [
+            "Disque",
+            "Média",
+            "Usure",
+            "Température",
+            "Lectures non corrigées",
+            "Écritures non corrigées",
+            "Heures",
+            "Santé"
+          ],
+          "rows": [
+            [
+              "NVMe Example 512",
+              "SSD",
+              "6.0 %",
+              "41.0 °C",
+              "0",
+              "0",
+              "2140",
+              "Healthy"
+            ]
+          ]
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Get-PhysicalDisk, Get-StorageReliabilityCounter",
+      "durationMs": 390
+    },
+    {
+      "id": "gpu",
+      "title": "Carte graphique",
+      "status": "warning",
+      "score": 50,
+      "summary": "Intel Iris Xe, pilote 31.0.101.5333.",
+      "recommendations": [
+        "Intel Iris Xe : Le pilote graphique a plus de 18 mois : installer la version du fabricant."
+      ],
+      "metrics": [],
+      "tables": [
+        {
+          "title": "Contrôleurs",
+          "columns": [
+            "Nom",
+            "Pilote",
+            "Date",
+            "Statut",
+            "Mémoire",
+            "Mode"
+          ],
+          "rows": [
+            [
+              "Intel Iris Xe",
+              "31.0.101.5333",
+              "2024-03-12",
+              "OK",
+              "non exposée (limite WMI)",
+              "1920 x 1080 x 4294967296 couleurs"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "Le pilote graphique a plus de 18 mois : installer la version du fabricant.",
+          "evidence": "Intel Iris Xe"
+        }
+      ],
+      "raw": null,
+      "source": "Get-CimInstance Win32_VideoController",
+      "durationMs": 180
+    },
+    {
+      "id": "battery",
+      "title": "Batterie",
+      "status": "warning",
+      "score": 55,
+      "summary": "1 batterie(s) lue(s).",
+      "recommendations": [
+        "Surveiller la batterie : usure supérieure à 20 %."
+      ],
+      "metrics": [],
+      "tables": [
+        {
+          "title": "Batteries",
+          "columns": [
+            "N°",
+            "Chimie",
+            "Capacité prévue",
+            "Pleine charge",
+            "Usure",
+            "Cycles",
+            "Charge %"
+          ],
+          "rows": [
+            [
+              "1",
+              "Li-I",
+              "50000",
+              "39000",
+              "22.0 %",
+              "310",
+              "64"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "Surveiller la batterie : usure supérieure à 20 %.",
+          "evidence": "batterie 1"
+        }
+      ],
+      "raw": null,
+      "source": "powercfg /batteryreport /xml, Win32_Battery, BatteryStaticData, BatteryFullChargedCapacity, BatteryCycleCount",
+      "durationMs": 2100
+    },
+    {
+      "id": "thermal",
+      "title": "Températures",
+      "status": "skipped",
+      "score": null,
+      "summary": "Aucune sonde de température n'est exposée par Windows.",
+      "recommendations": [
+        "L'absence de sonde ACPI n'est pas un défaut. Les températures du processeur ou du circuit graphique ne sont pas lues par WMI sur la plupart des PC."
+      ],
+      "metrics": [],
+      "tables": [],
+      "findings": [],
+      "raw": null,
+      "source": "Get-CimInstance MSAcpi_ThermalZoneTemperature, Win32_TemperatureProbe, Win32_Fan",
+      "durationMs": 260
+    },
+    {
+      "id": "network",
+      "title": "Réseau",
+      "status": "ok",
+      "score": 100,
+      "summary": "2 adaptateur(s), lien actif.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Lien actif",
+          "value": "oui",
+          "status": "ok"
+        },
+        {
+          "label": "Internet TCP 443",
+          "value": "oui",
+          "status": "ok"
+        },
+        {
+          "label": "DNS",
+          "value": "oui",
+          "status": "ok"
+        },
+        {
+          "label": "Erreurs cartes",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "Wi-Fi",
+          "value": "Atelier-Invite 78 %",
+          "status": "ok"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Adaptateurs",
+          "columns": [
+            "Nom",
+            "État",
+            "Vitesse",
+            "IPv4",
+            "Erreurs"
+          ],
+          "rows": [
+            [
+              "Wi-Fi",
+              "Up",
+              "390 Mbps",
+              "192.168.1.40",
+              "0"
+            ],
+            [
+              "Ethernet",
+              "Disconnected",
+              "0 bps",
+              "",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Get-NetAdapter, Get-NetIPConfiguration, Get-NetAdapterStatistics, netsh wlan show interfaces, TCP 443, résolution DNS",
+      "durationMs": 1600
+    },
+    {
+      "id": "security",
+      "title": "Sécurité",
+      "status": "warning",
+      "score": 50,
+      "summary": "Synthèse Defender, pare-feu, BitLocker, Secure Boot, TPM, UAC et SMBv1.",
+      "recommendations": [
+        "Activer BitLocker sur le volume système."
+      ],
+      "metrics": [
+        {
+          "label": "Defender temps réel",
+          "value": "actif",
+          "status": "ok"
+        },
+        {
+          "label": "Signatures",
+          "value": "1.403.456.0",
+          "status": "info"
+        },
+        {
+          "label": "Détections récentes",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "Pare-feu",
+          "value": "0 profil(s) inactif(s)",
+          "status": "ok"
+        },
+        {
+          "label": "BitLocker",
+          "value": "Off",
+          "status": "warning"
+        },
+        {
+          "label": "Secure Boot",
+          "value": "actif",
+          "status": "ok"
+        },
+        {
+          "label": "TPM",
+          "value": "prêt",
+          "status": "ok"
+        },
+        {
+          "label": "UAC",
+          "value": "actif",
+          "status": "ok"
+        },
+        {
+          "label": "SMBv1",
+          "value": "désactivé",
+          "status": "ok"
+        }
+      ],
+      "tables": [],
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "Activer BitLocker sur le volume système.",
+          "evidence": "ProtectionStatus"
+        }
+      ],
+      "raw": null,
+      "source": "Get-MpComputerStatus, Get-MpThreatDetection, Get-NetFirewallProfile, Get-BitLockerVolume, Confirm-SecureBootUEFI, Get-Tpm, UAC, Get-SmbServerConfiguration",
+      "durationMs": 2400
+    },
+    {
+      "id": "bios-firmware",
+      "title": "BIOS et firmware",
+      "status": "ok",
+      "score": 100,
+      "summary": "BIOS 1.12, mode UEFI.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Fabricant",
+          "value": "Example Inc.",
+          "status": "info"
+        },
+        {
+          "label": "Version",
+          "value": "1.12",
+          "status": "info"
+        },
+        {
+          "label": "Date",
+          "value": "2025-06-02",
+          "status": "ok"
+        },
+        {
+          "label": "Mode",
+          "value": "UEFI",
+          "status": "ok"
+        }
+      ],
+      "tables": [],
+      "findings": [],
+      "raw": null,
+      "source": "Get-CimInstance Win32_BIOS, Get-ComputerInfo, Confirm-SecureBootUEFI",
+      "durationMs": 300
+    },
+    {
+      "id": "drivers",
+      "title": "Pilotes et périphériques",
+      "status": "ok",
+      "score": 100,
+      "summary": "Aucun périphérique en erreur.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Périphériques lus",
+          "value": "186",
+          "status": "info"
+        },
+        {
+          "label": "Erreurs graves",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "Avertissements",
+          "value": "0",
+          "status": "ok"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Périphériques en défaut",
+          "columns": [
+            "Nom",
+            "Code",
+            "Statut",
+            "Gravité"
+          ],
+          "rows": []
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Get-PnpDevice, Win32_PnPEntity ConfigManagerErrorCode",
+      "durationMs": 900
+    },
+    {
+      "id": "windows-update",
+      "title": "Mises à jour Windows",
+      "status": "ok",
+      "score": 100,
+      "summary": "Dernière mise à jour le 2026-11-12.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Dernière mise à jour",
+          "value": "2026-11-12",
+          "status": "ok"
+        },
+        {
+          "label": "Correctifs lus",
+          "value": "14",
+          "status": "info"
+        },
+        {
+          "label": "Redémarrage",
+          "value": "non",
+          "status": "ok"
+        },
+        {
+          "label": "wuauserv",
+          "value": "Running / Manual",
+          "status": "info"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Correctifs récents",
+          "columns": [
+            "Correctif",
+            "Description",
+            "Date"
+          ],
+          "rows": [
+            [
+              "KB5048685",
+              "Security Update",
+              "2026-11-12"
+            ],
+            [
+              "KB5046617",
+              "Update",
+              "2026-10-15"
+            ]
+          ]
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Get-HotFix, registre RebootPending, service wuauserv",
+      "durationMs": 1500
+    },
+    {
+      "id": "event-logs",
+      "title": "Journaux",
+      "status": "warning",
+      "score": 50,
+      "summary": "Critiques : 0, erreurs : 14 sur 30 jours.",
+      "recommendations": [
+        "Des erreurs sont présentes dans les journaux System et Application sur 30 jours."
+      ],
+      "metrics": [
+        {
+          "label": "Critiques 30 j",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "Erreurs 30 j",
+          "value": "14",
+          "status": "warning"
+        },
+        {
+          "label": "Kernel-Power 41",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "Disque 7/51/153",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "NTFS 55",
+          "value": "0",
+          "status": "ok"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Erreurs par source",
+          "columns": [
+            "Source",
+            "Nombre"
+          ],
+          "rows": [
+            [
+              "Application Error",
+              "9"
+            ],
+            [
+              "DistributedCOM",
+              "5"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "Des erreurs sont présentes dans les journaux System et Application sur 30 jours.",
+          "evidence": "30 jours"
+        }
+      ],
+      "raw": null,
+      "source": "Get-WinEvent System et Application (30 jours), Kernel-Power 41, Disk 7/51/153, Ntfs 55",
+      "durationMs": 1100
+    },
+    {
+      "id": "bsod",
+      "title": "Écrans bleus",
+      "status": "ok",
+      "score": 100,
+      "summary": "Aucun écran bleu ni minidump sur 30 jours.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "BugCheck 1001",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "Minidumps 30 j",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "Code mémoire",
+          "value": "non",
+          "status": "ok"
+        }
+      ],
+      "tables": [],
+      "findings": [],
+      "raw": null,
+      "source": "BugCheck 1001, Minidump",
+      "durationMs": 220
+    },
+    {
+      "id": "whea",
+      "title": "Erreurs matérielles WHEA",
+      "status": "ok",
+      "score": 100,
+      "summary": "Aucun événement WHEA sur 30 jours.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Événements 30 j",
+          "value": "0",
+          "status": "ok"
+        },
+        {
+          "label": "17/18/19/47",
+          "value": "0",
+          "status": "ok"
+        }
+      ],
+      "tables": [
+        {
+          "title": "WHEA",
+          "columns": [
+            "Id",
+            "Niveau",
+            "Extrait"
+          ],
+          "rows": []
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Microsoft-Windows-WHEA-Logger, événements 17, 18, 19 et 47",
+      "durationMs": 260
+    },
+    {
+      "id": "reliability",
+      "title": "Fiabilité",
+      "status": "ok",
+      "score": 74,
+      "summary": "Indice 7.4.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Indice",
+          "value": "7.4",
+          "status": "ok"
+        },
+        {
+          "label": "Date",
+          "value": "2026-11-28",
+          "status": "info"
+        },
+        {
+          "label": "Enregistrements 30 j",
+          "value": "2",
+          "status": "info"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Enregistrements récents",
+          "columns": [
+            "Date",
+            "Source",
+            "Produit",
+            "Id"
+          ],
+          "rows": [
+            [
+              "2026-11-20",
+              "Application Error",
+              "Exemple.exe",
+              "1000"
+            ],
+            [
+              "2026-11-18",
+              "Application Hang",
+              "Exemple.exe",
+              "1002"
+            ]
+          ]
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Win32_ReliabilityStabilityMetrics, Win32_ReliabilityRecords",
+      "durationMs": 700
+    },
+    {
+      "id": "startup",
+      "title": "Démarrage",
+      "status": "ok",
+      "score": 100,
+      "summary": "6 programme(s) au démarrage, boot 28.4 s.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Durée de boot",
+          "value": "28.4 s",
+          "status": "ok"
+        },
+        {
+          "label": "Programmes",
+          "value": "6",
+          "status": "ok"
+        },
+        {
+          "label": "Tâches hors Microsoft",
+          "value": "3",
+          "status": "info"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Programmes de démarrage",
+          "columns": [
+            "Nom",
+            "Commande",
+            "Lieu"
+          ],
+          "rows": [
+            [
+              "OneDrive",
+              "C:\\Program Files\\Example\\OneDrive.exe",
+              "HKLM\\Run"
+            ],
+            [
+              "Security",
+              "C:\\Program Files\\Example\\SecurityHealth.exe",
+              "HKLM\\Run"
+            ]
+          ]
+        },
+        {
+          "title": "Tâches planifiées hors Microsoft",
+          "columns": [
+            "Nom",
+            "Chemin",
+            "État"
+          ],
+          "rows": [
+            [
+              "ExempleMaj",
+              "\\Example\\",
+              "Ready"
+            ]
+          ]
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Win32_StartupCommand, Get-ScheduledTask, Microsoft-Windows-Diagnostics-Performance 100",
+      "durationMs": 880
+    },
+    {
+      "id": "services",
+      "title": "Services",
+      "status": "warning",
+      "score": 60,
+      "summary": "1 service(s) Automatique arrêté(s). Les démarrages différés sont ignorés.",
+      "recommendations": [
+        "Des services en démarrage Automatique sont arrêtés."
+      ],
+      "metrics": [
+        {
+          "label": "Automatiques arrêtés",
+          "value": "1",
+          "status": "warning"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Automatiques arrêtés",
+          "columns": [
+            "Service",
+            "État"
+          ],
+          "rows": [
+            [
+              "Spooler",
+              "Stopped"
+            ]
+          ]
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Get-Service, Win32_Service DelayedAutoStart",
+      "durationMs": 410
+    },
+    {
+      "id": "software",
+      "title": "Logiciels installés",
+      "status": "info",
+      "score": null,
+      "summary": "3 logiciel(s) installé(s) pour la machine.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "Nombre",
+          "value": "3",
+          "status": "info"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Logiciels",
+          "columns": [
+            "Nom",
+            "Version",
+            "Éditeur",
+            "Date",
+            "Bits"
+          ],
+          "rows": [
+            [
+              "Exemple Navigateur",
+              "130.0",
+              "Example",
+              "20261101",
+              "64"
+            ],
+            [
+              "Exemple Bureautique",
+              "16.0",
+              "Example",
+              "20260912",
+              "64"
+            ],
+            [
+              "Exemple PDF",
+              "2024.3",
+              "Example",
+              "20260108",
+              "32"
+            ]
+          ]
+        }
+      ],
+      "findings": [],
+      "raw": null,
+      "source": "Registre Uninstall 64 bits et 32 bits",
+      "durationMs": 190
+    },
+    {
+      "id": "performance",
+      "title": "Performances",
+      "status": "ok",
+      "score": 100,
+      "summary": "Instantané des compteurs processeur, disque et mémoire disponible.",
+      "recommendations": [],
+      "metrics": [
+        {
+          "label": "CPU",
+          "value": "14.0 %",
+          "status": "ok"
+        },
+        {
+          "label": "Disque",
+          "value": "3.0 %",
+          "status": "info"
+        },
+        {
+          "label": "Mémoire disponible",
+          "value": "9200.0 Mo",
+          "status": "info"
+        }
+      ],
+      "tables": [],
+      "findings": [],
+      "raw": null,
+      "source": "Get-Counter, Win32_PerfFormattedData_PerfOS_Processor, Win32_PerfFormattedData_PerfOS_Memory, Win32_PerfFormattedData_PerfDisk_PhysicalDisk",
+      "durationMs": 1200
+    },
+    {
+      "id": "os-integrity",
+      "title": "Intégrité du système",
+      "status": "ok",
+      "score": 100,
+      "summary": "DISM CheckHealth : Healthy.",
+      "recommendations": [
+        "sfc /scannow et powercfg /energy ne sont lancés qu'avec l'option -Deep."
+      ],
+      "metrics": [
+        {
+          "label": "DISM CheckHealth",
+          "value": "Healthy",
+          "status": "ok"
+        }
+      ],
+      "tables": [],
+      "findings": [],
+      "raw": "No component store corruption detected.",
+      "source": "DISM /Online /Cleanup-Image /CheckHealth",
+      "durationMs": 6400
+    }
+  ]
+}
